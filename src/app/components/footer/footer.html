@@ -1,6 +1,15 @@
-<footer id="contacto" class="footer bg-primary-custom text-white">
+<footer id="contacto" class="footer text-white">
   <div class="container">
-    <div class="row py-5">
+    <div class="row g-4 footer-main">
+      <div class="col-lg-4">
+        <div class="footer-identity">
+          <img src="logo.png" width="398" height="426" alt="" class="footer-logo">
+          <div>
+            <p class="footer-name">Colegio Episcopal Canterbury Villanovano</p>
+            <p class="footer-location">Villa Nueva, Guatemala</p>
+          </div>
+        </div>
+      </div>
       <!-- Información del Colegio -->
 
 <!--
@@ -47,7 +56,7 @@
       </div>
       -->
       <!-- Contacto -->
-      <div class="col-lg-6 col-md-6 mb-4">
+      <div class="col-lg-4 col-md-6">
         <h3 class="h5 fw-bold mb-4">
           <i class="fas fa-phone me-2" aria-hidden="true"></i>
           {{ translationService.t('footer.contact') }}
@@ -59,11 +68,11 @@
           </li>
           <li class="mb-3">
             <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>
-            <a [href]="'https://wa.me/50252272841'" target="_blank" class="footer-link">{{ translationService.t('footer.coordination') }}: 52272841</a>
+            <a href="https://wa.me/50252272841" target="_blank" rel="noopener noreferrer" class="footer-link">{{ translationService.t('footer.coordination') }}: 52272841</a>
           </li>
           <li class="mb-3">
             <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>
-            <a [href]="'https://wa.me/50257187879'" target="_blank" class="footer-link">{{ translationService.t('footer.administration') }}: 57187879</a>
+            <a href="https://wa.me/50257187879" target="_blank" rel="noopener noreferrer" class="footer-link">{{ translationService.t('footer.administration') }}: 57187879</a>
           </li>
           <!--
           <li class="mb-3">
@@ -76,7 +85,7 @@
       </div>
       
       <!-- Horarios -->
-      <div class="col-lg-6 col-md-6 mb-4">
+      <div class="col-lg-4 col-md-6">
         <h3 class="h5 fw-bold mb-4">
           <i class="fas fa-calendar-alt me-2" aria-hidden="true"></i>
           {{ translationService.t('footer.schedule') }}
@@ -97,7 +106,7 @@
     </div>
     
     <!-- Copyright -->
-    <div class="row border-top border-light pt-4 pb-3">
+    <div class="row footer-bottom pt-4 pb-3">
       <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
         <p class="mb-0 small">
           &copy; {{ currentYear() }} Colegio Episcopal Canterbury Villanovano. 
@@ -106,7 +115,7 @@
       </div>
       <div class="col-md-6 text-center text-md-end">
         <p class="mb-0 small">
-          <i class="fas fa-heart text-danger" aria-hidden="true"></i>
+          <i class="fas fa-heart" aria-hidden="true"></i>
           {{ translationService.t('footer.followUs') }}
         </p>
       </div>

@@ -1,16 +1,21 @@
-/* Importar Bootstrap 5 y Font Awesome 6 */
+/* Importar Bootstrap y Font Awesome */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import '@fortawesome/fontawesome-free/css/all.min.css';
 
 /* Variables de colores institucionales - Colegio Episcopal Canterbury */
 :root {
-  --primary-color: #1a3a5c; /* Azul oscuro institucional */
-  --secondary-color: #8b2635; /* Granate institucional */
-  --accent-color: #f8f9fa; /* Blanco suave */
-  --text-dark: #2c3e50;
-  --text-light: #6c757d;
-  --background-light: #f4f6f8;
-  --border-light: #dee2e6;
+  --primary-color: #183750;
+  --secondary-color: #782f3e;
+  --accent-color: #fffdf8;
+  --text-dark: #243648;
+  --text-light: #526170;
+  --background-light: #f5efe4;
+  --border-light: #ded5c5;
+  --site-dark: #12283d;
+  --gold-dark: #785525;
+  --gold-light: #d3b480;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --section-space: clamp(3.75rem, 7vw, 7rem);
 }
 
 /* Estilos globales */
@@ -23,7 +28,7 @@
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text-dark);
-  background-color: #ffffff;
+  background-color: var(--accent-color);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -93,6 +98,7 @@ button, a, .btn, input, select, textarea {
 /* Scroll suave */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 /* Estilos para accesibilidad */
@@ -247,8 +253,7 @@ h1, .display-1, .display-2, .display-3 {
   }
   
   .container {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-inline: 1.125rem;
   }
 }
 
@@ -369,6 +374,10 @@ img[loading="lazy"].loaded {
 
 /* Mejorar rendimiento de animaciones en móvil */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -376,4 +385,47 @@ img[loading="lazy"].loaded {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.site-section {
+  padding-block: var(--section-space);
+}
+
+.section-intro {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3.75rem);
+}
+
+.site-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  color: var(--gold-dark);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.site-kicker::before {
+  content: '';
+  flex: 0 0 1.8rem;
+  height: 1px;
+  background-color: var(--gold-light);
+}
+
+.site-title {
+  margin-bottom: 0.65rem;
+  color: var(--site-dark);
+  font: 400 clamp(2.15rem, 4.3vw, 3.6rem)/1.08 var(--display-font);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.site-summary {
+  max-width: 66ch;
+  margin-bottom: 0;
+  color: var(--text-light);
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
 }

@@ -36,9 +36,6 @@ section {
 }
 
 .news-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   transition: transform 0.5s ease;
 }
 
@@ -67,23 +64,11 @@ section {
   font-size: 0.8rem;
 }
 
-.btn-outline-primary-custom {
-  transition: all 0.3s ease;
-}
-
-.btn-outline-primary-custom:hover {
-  transform: translateX(5px);
-}
-
 /* Responsive optimizations - Mobile First */
 /* Móvil pequeño (hasta 576px) */
 @media (max-width: 575.98px) {
   .news-card {
     margin-bottom: 1.5rem;
-  }
-  
-  .news-image-container {
-    height: 200px;
   }
   
   .news-image-container .badge {
@@ -95,11 +80,6 @@ section {
   
   .card-body {
     padding: 1rem !important;
-  }
-  
-  .card-body h5 {
-    font-size: 1.1rem !important;
-    line-height: 1.4;
   }
   
   .card-body p {
@@ -133,10 +113,6 @@ section {
   .news-card {
     margin-bottom: 1.5rem;
   }
-  
-  .news-image-container {
-    height: 200px;
-  }
 }
 
 /* Optimización de hover para touch devices */
@@ -156,18 +132,19 @@ section {
 }
 
 /* Modal Styles */
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(5px);
-  z-index: 9999;
+.modal-backdrop,
+.modal-close-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
   padding: 20px;
   overflow-y: auto;
   animation: fadeIn 0.3s ease;
@@ -218,9 +195,6 @@ section {
   border: none;
   color: #1a3a5c;
   font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   z-index: 10;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslationService } from '../../services/translation.service';
+import { CarouselImagePreview } from './carousel-image-preview';
 
 interface CarouselImage {
   src: string;
@@ -10,7 +10,7 @@ interface CarouselImage {
 
 @Component({
   selector: 'app-carrusel',
-  imports: [CommonModule],
+  imports: [CarouselImagePreview],
   templateUrl: './carrusel.html',
   styleUrl: './carrusel.css'
 })
@@ -19,7 +19,6 @@ export class Carrusel implements OnInit, OnDestroy {
   protected currentIndex = signal(0);
   protected isTransitioning = signal(false);
   protected isPaused = signal(false);
-  protected showModal = signal(false);
   protected selectedImage = signal<CarouselImage | null>(null);
   
   private autoPlayInterval: any;
@@ -150,23 +149,15 @@ export class Carrusel implements OnInit, OnDestroy {
   protected openModal(image: CarouselImage, event: Event): void {
     event.stopPropagation();
     this.selectedImage.set(image);
-    this.showModal.set(true);
     this.stopAutoPlay();
     document.body.style.overflow = 'hidden';
   }
 
   protected closeModal(): void {
-    this.showModal.set(false);
     this.selectedImage.set(null);
     document.body.style.overflow = '';
     if (!this.isPaused()) {
       this.startAutoPlay();
-    }
-  }
-
-  protected onModalBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeModal();
     }
   }
 }

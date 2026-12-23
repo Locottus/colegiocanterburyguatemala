@@ -1,4 +1,4 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 
 export type Language = 'es' | 'en' | 'fr' | 'pt' | 'de';
 
@@ -12,6 +12,7 @@ export interface LanguageOption {
   providedIn: 'root',
 })
 export class TranslationService {
+  private readonly document = inject(DOCUMENT);
   private translations: { [key: string]: any } = {};
   private currentLanguage = signal<Language>('es');
 
@@ -35,6 +36,7 @@ export class TranslationService {
       const browserLang = this.getBrowserLanguage();
       this.currentLanguage.set(browserLang);
     }
+    this.document.documentElement.lang = this.currentLanguage();
   }
 
   private getBrowserLanguage(): Language {
@@ -510,6 +512,7 @@ export class TranslationService {
 
   setLanguage(lang: Language): void {
     this.currentLanguage.set(lang);
+    this.document.documentElement.lang = lang;
     localStorage.setItem('preferred-language', lang);
   }
 

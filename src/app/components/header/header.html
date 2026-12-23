@@ -1,54 +1,52 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom fixed-top">
+<nav class="navbar navbar-expand-lg navbar-dark" (keydown.escape)="closeMenus()">
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="#" aria-label="Colegio Canterbury - Inicio">
-  <img src="logo.png" alt="Colegio Episcopal Canterbury Villanovano Logo" class="navbar-logo me-2">
-  <span class="fw-bold"></span>
+    <a class="navbar-brand d-flex align-items-center gap-3" href="#inicio"
+       (click)="closeMenus()" [attr.aria-label]="'Canterbury · ' + translationService.t('nav.home')">
+      <img src="logo.png" width="398" height="426" alt="" class="navbar-logo">
+      <span class="brand-name">
+        Canterbury
+        <small>Villa Nueva, Guatemala</small>
+      </span>
     </a>
-    
-    <button 
-      class="navbar-toggler" 
-      type="button" 
-      data-bs-toggle="collapse" 
-      data-bs-target="#navbarNav" 
-      aria-controls="navbarNav" 
-      [attr.aria-expanded]="isMenuOpen()"
-      aria-label="Alternar menú de navegación"
-      (click)="toggleMenu()">
+
+    <button class="navbar-toggler" type="button" aria-controls="navbarNav"
+            [attr.aria-expanded]="isMenuOpen()" aria-label="Alternar menú de navegación"
+            (click)="toggleMenu()">
       <span class="navbar-toggler-icon"></span>
     </button>
-    
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
+
+    <div id="navbarNav" class="collapse navbar-collapse" [class.show]="isMenuOpen()">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item">
-          <a class="nav-link" href="#inicio" [attr.aria-label]="'Ir a ' + translationService.t('nav.home')">
-            <i class="fas fa-home me-1" aria-hidden="true"></i>{{ translationService.t('nav.home') }}
-          </a>
+          <a class="nav-link" href="#inicio" (click)="closeMenus()">{{ translationService.t('nav.home') }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#nosotros" [attr.aria-label]="'Ir a ' + translationService.t('nav.about')">
-            <i class="fas fa-info-circle me-1" aria-hidden="true"></i>{{ translationService.t('nav.about') }}
-          </a>
+          <a class="nav-link" href="#nosotros" (click)="closeMenus()">{{ translationService.t('nav.about') }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#niveles" [attr.aria-label]="'Ir a ' + translationService.t('nav.levels')">
-            <i class="fas fa-book me-1" aria-hidden="true"></i>{{ translationService.t('nav.levels') }}
-          </a>
+          <a class="nav-link" href="#niveles" (click)="closeMenus()">{{ translationService.t('nav.levels') }}</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#contacto" [attr.aria-label]="'Ir a ' + translationService.t('nav.contact')">
-            <i class="fas fa-envelope me-1" aria-hidden="true"></i>{{ translationService.t('nav.contact') }}
-          </a>
+          <a class="nav-link" href="#galeria" (click)="closeMenus()">{{ translationService.t('carousel.title') }}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link contact-link" href="#contacto" (click)="closeMenus()">{{ translationService.t('nav.contact') }}</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" (click)="toggleLanguageMenu()" aria-expanded="false">
-            <i class="fas fa-globe me-1" aria-hidden="true"></i><img [src]="getCurrentLanguage()?.flag" [alt]="getCurrentLanguage()?.name" class="flag-icon" />{{ getCurrentLanguage()?.name }}
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end" [class.show]="isLanguageMenuOpen()">
+          @if (getCurrentLanguage(); as language) {
+            <button type="button" class="nav-link dropdown-toggle" (click)="toggleLanguageMenu()"
+                    aria-controls="languageOptions" [attr.aria-expanded]="isLanguageMenuOpen()">
+              <img [src]="language.flag" alt="" class="flag-icon">{{ language.name }}
+            </button>
+          }
+          <ul id="languageOptions" class="dropdown-menu dropdown-menu-end" [class.show]="isLanguageMenuOpen()">
             @for (lang of translationService.availableLanguages; track lang.code) {
               <li>
-                <a class="dropdown-item" href="#" (click)="changeLanguage(lang.code); $event.preventDefault()">
-                  <img [src]="lang.flag" [alt]="lang.name" class="flag-icon" />{{ lang.name }}
-                </a>
+                <button type="button" class="dropdown-item" [attr.lang]="lang.code"
+                        [attr.aria-current]="lang.code === translationService.currentLang() ? 'true' : null"
+                        (click)="changeLanguage(lang.code)">
+                  <img [src]="lang.flag" alt="" class="flag-icon">{{ lang.name }}
+                </button>
               </li>
             }
           </ul>

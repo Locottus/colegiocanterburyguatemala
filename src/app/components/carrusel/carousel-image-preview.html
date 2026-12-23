@@ -1,0 +1,17 @@
+<div class="carousel-modal-backdrop"
+     (click)="onBackdropClick($event)"
+     role="dialog"
+     aria-modal="true"
+     [attr.aria-label]="'Vista ampliada: ' + image().alt">
+  <div class="carousel-modal-content">
+    <button class="carousel-modal-close-btn" (click)="closed.emit()" aria-label="Cerrar vista ampliada">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+
+    <img [src]="image().src" [alt]="image().alt" class="carousel-modal-image">
+
+    <div class="carousel-modal-caption">
+      <p>{{ image().alt }}</p>
+    </div>
+  </div>
+</div>

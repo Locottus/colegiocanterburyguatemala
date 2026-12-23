@@ -43,7 +43,7 @@
             <article class="news-card card h-100" (click)="openModal(item)" role="button" tabindex="0" 
                      (keydown.enter)="openModal(item)" (keydown.space)="openModal(item)">
               <div class="news-image-container">
-                <img [src]="item.image" [alt]="item.title" class="card-img-top news-image">
+                <img [src]="item.image" [alt]="item.title" class="card-img-top news-image w-100 h-100 object-fit-cover">
                 <span class="badge" [class.bg-primary-custom]="item.type === 'noticia'" 
                       [class.bg-secondary-custom]="item.type === 'evento'">
                   <i [class]="item.type === 'noticia' ? 'fas fa-newspaper' : 'fas fa-calendar-alt'" 

@@ -1,10 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TranslationService, Language } from '../../services/translation.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
@@ -15,7 +13,16 @@ export class Header {
   constructor(public translationService: TranslationService) {}
 
   toggleMenu(): void {
-    this.isMenuOpen.update(value => !value);
+    if (this.isMenuOpen()) {
+      this.closeMenus();
+    } else {
+      this.isMenuOpen.set(true);
+    }
+  }
+
+  closeMenus(): void {
+    this.isMenuOpen.set(false);
+    this.isLanguageMenuOpen.set(false);
   }
 
   toggleLanguageMenu(): void {

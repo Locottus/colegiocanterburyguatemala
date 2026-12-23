@@ -1,39 +1,31 @@
-<section id="niveles" class="py-5 bg-white">
+<section id="niveles" class="site-section levels-section" aria-labelledby="levels-title">
   <div class="container">
-    <div class="row mb-5">
-      <div class="col-12 text-center">
-        <h2 class="display-4 fw-bold text-primary-custom mb-3">
-          <i class="fas fa-graduation-cap me-3" aria-hidden="true"></i>{{ translationService.t('educationalLevels.title') }}
-        </h2>
-        <p class="lead text-muted">{{ translationService.t('educationalLevels.subtitle') }}</p>
-        <div class="divider mx-auto"></div>
-      </div>
-    </div>
+    <header class="section-intro">
+      <div class="site-kicker">{{ translationService.t('features.comprehensive') }}</div>
+      <h2 id="levels-title" class="site-title">{{ translationService.t('educationalLevels.title') }}</h2>
+      <p class="site-summary">{{ translationService.t('educationalLevels.subtitle') }}</p>
+    </header>
     
     <div class="row g-4">
-      @for (level of educationalLevels(); track level.titleKey) {
-        <div class="col-lg-3 col-md-6">
-          <div class="level-card card h-100" [style.border-top]="'4px solid ' + level.color">
-            <div class="card-body text-center p-4">
-              <div class="level-icon mb-3" [style.background]="level.color">
-                <i [class]="level.icon" aria-hidden="true"></i>
-              </div>
-              <h3 class="h5 fw-bold mb-3">{{ translationService.t(level.titleKey) }}</h3>
-              <p class="text-muted small mb-3">{{ translationService.t(level.agesKey) }}</p>
-              <ul class="list-unstyled text-start mb-4">
-                @for (featureKey of level.featuresKeys; track featureKey) {
-                  <li class="mb-2">
-                    <i class="fas fa-check-circle text-success me-2" aria-hidden="true"></i>
-                    <span class="small">{{ translationService.t(featureKey) }}</span>
-                  </li>
-                }
-              </ul>
-              <a href="#contacto" class="btn btn-outline-primary-custom btn-sm w-100 d-none"
-                 [attr.aria-label]="translationService.t('news.readMore')">
-                <i class="fas fa-info-circle me-2" aria-hidden="true"></i>{{ translationService.t('news.readMore') }}
-              </a>
+      @for (level of educationalLevels(); track level.titleKey; let index = $index) {
+        <div class="col-sm-6 col-lg-3">
+          <article class="level-card h-100" [style.--level-accent]="level.color">
+            <div class="level-marker" aria-hidden="true">
+              <i [class]="level.icon"></i>
+              <span>0{{ index + 1 }}</span>
             </div>
-          </div>
+            <h3>{{ translationService.t(level.titleKey) }}</h3>
+            <p class="level-ages">{{ translationService.t(level.agesKey) }}</p>
+            <ul class="level-features">
+              @for (featureKey of level.featuresKeys; track featureKey) {
+                <li>{{ translationService.t(featureKey) }}</li>
+              }
+            </ul>
+            <a href="#contacto" class="btn btn-outline-primary-custom btn-sm w-100 d-none"
+               [attr.aria-label]="translationService.t('news.readMore')">
+              <i class="fas fa-info-circle me-2" aria-hidden="true"></i>{{ translationService.t('news.readMore') }}
+            </a>
+          </article>
         </div>
       }
     </div>

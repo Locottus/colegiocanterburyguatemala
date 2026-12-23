@@ -1,22 +1,35 @@
-<div id="inicio" class="hero-section">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-10 text-center">
-          <img src="logo.png" alt="Colegio Episcopal Canterbury Villanovano Logo" class="hero-logo mb-4 mx-auto d-block" style="max-width: 120px;" />
-          <h1 class="display-3 fw-bold  mb-4 fade-in">{{ translationService.t('hero.title') }}</h1>
-          <p class="lead text-white mb-5 fade-in">{{ translationService.t('hero.subtitle') }}</p>
-          <div class="d-flex gap-3 justify-content-center flex-wrap">
-            <a href="#nosotros" class="btn btn-light btn-lg px-5 py-3 fade-in" [attr.aria-label]="translationService.t('hero.knowMore')">
-              {{ translationService.t('hero.knowMore') }} <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-            </a>
-            <a href="#niveles" class="btn btn-outline-light btn-lg px-5 py-3 fade-in" [attr.aria-label]="translationService.t('hero.ourLevels')">
-              {{ translationService.t('hero.ourLevels') }} <i class="fas fa-book-open ms-2" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
+<section id="inicio" class="hero-section" aria-labelledby="welcome-title">
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="site-kicker">Villa Nueva, Guatemala</div>
+      <h1 id="welcome-title">{{ translationService.t('hero.title') }}</h1>
+      <p class="hero-summary">{{ translationService.t('hero.subtitle') }}</p>
+      <div class="hero-actions">
+        <a href="#nosotros" class="hero-action hero-action-primary">
+          {{ translationService.t('hero.knowMore') }}
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="#niveles" class="hero-action">
+          {{ translationService.t('hero.ourLevels') }}
+          <i class="fas fa-book-open" aria-hidden="true"></i>
+        </a>
       </div>
+      <ul class="hero-principles">
+        <li>{{ translationService.t('features.bilingual') }}</li>
+        <li>{{ translationService.t('features.values') }}</li>
+      </ul>
     </div>
+    <figure class="hero-figure">
+      <img class="hero-photo" src="carrousel/7.jpg" width="1600" height="900" alt="" fetchpriority="high">
+      <figcaption class="hero-caption">
+        <img src="logo.png" width="398" height="426" alt="">
+        <div>
+          <strong>Canterbury</strong>
+          <a href="#galeria">
+            {{ translationService.t('carousel.title') }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </figcaption>
+    </figure>
   </div>
-</div>
+</section>

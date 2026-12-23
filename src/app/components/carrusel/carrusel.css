@@ -1,62 +1,15 @@
 .carousel-section {
-  padding: 80px 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.carousel-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #1a3a5c, transparent);
-}
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #1a3a5c;
-  margin-bottom: 1rem;
-}
-
-.title-underline {
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, #1a3a5c, #8b2635);
-  border-radius: 2px;
-}
-
-.section-subtitle {
-  font-size: 1.1rem;
-  color: #6c757d;
-  max-width: 600px;
-  margin: 0 auto;
+  background: var(--accent-color);
 }
 
 .carousel-container {
-  position: relative;
-  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  box-shadow: 0 1.2rem 2.75rem #12283d26;
   background: #000;
-  user-select: none;
-}
-
-/* Loading state */
-.carousel-loading {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: #fff;
 }
 
 .spinner {
@@ -73,19 +26,9 @@
   to { transform: rotate(360deg); }
 }
 
-/* Slides */
-.carousel-slides {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
 .carousel-slide {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   opacity: 0;
   transform: scale(1.1);
   transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
@@ -100,11 +43,7 @@
 }
 
 .carousel-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   opacity: 0;
-  transition: opacity 0.4s ease-in-out;
 }
 
 .carousel-image.loaded {
@@ -114,10 +53,7 @@
 /* Image skeleton loader */
 .image-skeleton {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: linear-gradient(
     90deg,
     #2a2a2a 0%,
@@ -136,9 +72,7 @@
 /* Overlay */
 .slide-overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  inset: auto 0 0;
   height: 40%;
   background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
   pointer-events: none;
@@ -147,33 +81,29 @@
 
 /* Navigation controls */
 .carousel-controls {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
   padding: 0 20px;
   z-index: 3;
-  pointer-events: none;
+}
+
+.carousel-btn,
+.carousel-play-pause {
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .carousel-btn {
   width: 50px;
   height: 50px;
   border: none;
-  border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
   color: #1a3a5c;
   font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .carousel-btn:hover:not(:disabled) {
@@ -191,38 +121,6 @@
   cursor: not-allowed;
 }
 
-/* Indicators */
-.carousel-indicators {
-  display: none; /* Ocultar los bullets del carrusel */
-}
-
-.carousel-indicators::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
-}
-
-.indicator-dot {
-  width: 10px;
-  height: 10px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-  flex-shrink: 0; /* Evita que se reduzcan */
-}
-
-.indicator-dot:hover {
-  background: rgba(255, 255, 255, 0.6);
-  transform: scale(1.2);
-}
-
-.indicator-dot.active {
-  background: #fff;
-  width: 28px;
-  border-radius: 6px;
-}
-
 /* Play/Pause button */
 .carousel-play-pause {
   position: absolute;
@@ -231,16 +129,10 @@
   width: 40px;
   height: 40px;
   border: 2px solid #fff;
-  border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
   font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
   z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   backdrop-filter: blur(10px);
 }
 
@@ -270,32 +162,8 @@
   opacity: 0.7;
 }
 
-/* Fade in animation */
-.fade-in {
-  animation: fadeInUp 0.8s ease-out;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Responsive design */
 @media (max-width: 992px) {
-  .carousel-container {
-    border-radius: 15px;
-  }
-
-  .section-title {
-    font-size: 2rem;
-  }
-
   .carousel-btn {
     width: 40px;
     height: 40px;
@@ -305,29 +173,10 @@
   .carousel-controls {
     padding: 0 15px;
   }
-
-  .carousel-indicators {
-    gap: 8px;
-    max-width: 88%;
-    padding: 9px 14px;
-  }
 }
 
 @media (max-width: 768px) {
-  .carousel-section {
-    padding: 60px 0;
-  }
-
-  .section-title {
-    font-size: 1.75rem;
-  }
-
-  .section-subtitle {
-    font-size: 1rem;
-  }
-
   .carousel-container {
-    border-radius: 10px;
     aspect-ratio: 4 / 3;
   }
 
@@ -355,22 +204,6 @@
     padding: 6px 12px;
     font-size: 0.8rem;
   }
-
-  .carousel-indicators {
-    bottom: 15px;
-    gap: 6px;
-    max-width: 85%;
-    padding: 8px 12px;
-  }
-
-  .indicator-dot {
-    width: 8px;
-    height: 8px;
-  }
-
-  .indicator-dot.active {
-    width: 20px;
-  }
 }
 
 @media (max-width: 576px) {
@@ -387,29 +220,13 @@
     height: 30px;
     font-size: 0.8rem;
   }
-
-  .carousel-indicators {
-    gap: 5px;
-    max-width: 80%;
-    padding: 6px 10px;
-  }
-
-  .indicator-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  .indicator-dot.active {
-    width: 18px;
-  }
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .carousel-slide,
   .carousel-image,
-  .carousel-btn,
-  .indicator-dot {
+  .carousel-btn {
     transition: none;
   }
 
@@ -423,10 +240,6 @@
   .carousel-btn {
     border: 2px solid currentColor;
   }
-
-  .indicator-dot {
-    border-width: 3px;
-  }
 }
 
 /* Carousel Image Clickable */
@@ -437,168 +250,4 @@
 
 .carousel-image:hover {
   transform: scale(1.02);
-}
-
-/* Modal Styles for Image Viewer */
-.carousel-modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(5px);
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.carousel-modal-content {
-  position: relative;
-  max-width: 95vw;
-  max-height: 95vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: zoomIn 0.4s ease;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.carousel-modal-close-btn {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: white;
-  border: none;
-  color: #1a3a5c;
-  font-size: 1.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10001;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease;
-}
-
-.carousel-modal-close-btn:hover {
-  background: #f8f9fa;
-  transform: scale(1.1) rotate(90deg);
-}
-
-.carousel-modal-image {
-  max-width: 100%;
-  max-height: 85vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-}
-
-.carousel-modal-caption {
-  margin-top: 20px;
-  padding: 15px 30px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 25px;
-  max-width: 600px;
-  text-align: center;
-}
-
-.carousel-modal-caption p {
-  margin: 0;
-  color: #1a3a5c;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-/* Modal Responsive */
-@media (max-width: 768px) {
-  .carousel-modal-backdrop {
-    padding: 15px;
-  }
-
-  .carousel-modal-close-btn {
-    top: 10px;
-    right: 10px;
-    width: 40px;
-    height: 40px;
-    font-size: 1.4rem;
-  }
-
-  .carousel-modal-image {
-    max-height: 75vh;
-    border-radius: 8px;
-  }
-
-  .carousel-modal-caption {
-    margin-top: 15px;
-    padding: 12px 20px;
-  }
-
-  .carousel-modal-caption p {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .carousel-modal-backdrop {
-    padding: 10px;
-  }
-
-  .carousel-modal-close-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1.2rem;
-  }
-
-  .carousel-modal-image {
-    max-height: 70vh;
-  }
-
-  .carousel-modal-caption {
-    padding: 10px 15px;
-  }
-
-  .carousel-modal-caption p {
-    font-size: 0.85rem;
-  }
-}
-
-/* Accessibility improvements */
-@media (prefers-reduced-motion: reduce) {
-  .carousel-modal-backdrop,
-  .carousel-modal-content {
-    animation: none;
-  }
-  
-  .carousel-modal-close-btn:hover {
-    transform: scale(1.1);
-  }
 }

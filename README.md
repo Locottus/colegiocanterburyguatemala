@@ -1,14 +1,14 @@
 # Colegio Episcopal Canterbury Villanovano - Sitio Web Oficial
 
-Sitio web institucional modernizado para el Colegio Episcopal Canterbury Villanovano, ubicado en Villa Nueva, Guatemala. Desarrollado con Angular 21, Bootstrap 5 y Font Awesome 6.
+Sitio web institucional del Colegio Episcopal Canterbury Villanovano, ubicado en Villa Nueva, Guatemala. Desarrollado con Angular 21, Bootstrap 5 y Font Awesome.
 
 ## 🎯 Características Principales
 
 ### Diseño y UI/UX
 - ✅ **Diseño Responsive Mobile-First** con Bootstrap 5
 - ✅ **Navegación hamburguesa** para dispositivos móviles
-- ✅ **Identidad Visual Institucional** con colores sobrios (azul oscuro #1a3a5c y granate #8b2635)
-- ✅ **Font Awesome 6** para iconografía profesional
+- ✅ **Identidad visual académica** con azul tinta, granate, marfil y detalles dorados
+- ✅ **Font Awesome** para iconografía profesional
 - ✅ **Animaciones suaves** con CSS y transiciones
 - ✅ **Accesibilidad WCAG AA** con aria-labels y navegación por teclado
 
@@ -21,15 +21,12 @@ Sitio web institucional modernizado para el Colegio Episcopal Canterbury Villano
 - Iconos Font Awesome
 - **Ubicación:** `src/app/components/header/`
 
-#### 2. Hero/Slider de Bienvenida
-- Carousel de Bootstrap con 3 slides
-- Transiciones automáticas cada 5 segundos
-- Animaciones suaves de entrada
-- Gradientes institucionales como fondo
+#### 2. Portada de Bienvenida
+- Fotografía del colegio, escudo institucional y accesos a la información académica
 - **Ubicación:** `src/app/components/hero/`
 
 #### 3. Información Institucional
-- Cards para Misión, Visión y Valores
+- Misión y visión completas, con los once valores institucionales en un listado dedicado
 - Sección "Acerca de" con características destacadas
 - Efectos hover elegantes
 - **Ubicación:** `src/app/components/institutional-info/`
@@ -42,6 +39,7 @@ Sitio web institucional modernizado para el Colegio Episcopal Canterbury Villano
 - **Ubicación:** `src/app/components/educational-levels/`
 
 #### 5. Noticias y Eventos
+- Componente disponible, pero no se muestra en la página principal.
 - Grid de 6 items con imágenes
 - Badges que distinguen noticias de eventos
 - Efectos hover con zoom en imágenes
@@ -67,12 +65,14 @@ Servicio preparado para cargar datos dinámicos desde API o archivos JSON.
 ## 🎨 Paleta de Colores
 
 ```css
---primary-color: #1a3a5c;      /* Azul oscuro institucional */
---secondary-color: #8b2635;    /* Granate institucional */
---accent-color: #f8f9fa;       /* Blanco suave */
---text-dark: #2c3e50;          /* Texto principal */
---text-light: #6c757d;         /* Texto secundario */
---background-light: #f4f6f8;   /* Fondo alternativo */
+--primary-color: #183750;      /* Azul institucional */
+--secondary-color: #782f3e;    /* Granate institucional */
+--accent-color: #fffdf8;       /* Marfil claro */
+--text-dark: #243648;          /* Texto principal */
+--text-light: #526170;         /* Texto secundario */
+--background-light: #f5efe4;  /* Fondo alternativo */
+--site-dark: #12283d;          /* Azul tinta */
+--gold-light: #d3b480;         /* Dorado de acento */
 ```
 
 ## 🚀 Comandos Disponibles
@@ -139,6 +139,8 @@ src/
 ```bash
 ng build --configuration production
 ```
+
+El build advierte si los estilos de un componente superan 4 kB y falla si superan 8 kB.
 
 ### Variables de Entorno
 Para configurar diferentes ambientes (desarrollo, producción):

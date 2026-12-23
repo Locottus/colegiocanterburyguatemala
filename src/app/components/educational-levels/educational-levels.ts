@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
 
 interface EducationalLevelItem {
@@ -22,8 +22,8 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.preschool',
       agesKey: 'educationalLevels.preschoolAges',
-      icon: 'fas fa-baby fa-3x',
-      color: '#ff6b9d',
+      icon: 'fas fa-seedling',
+      color: '#927143',
       featuresKeys: [
         'educationalLevels.preschoolFeatures.0',
         'educationalLevels.preschoolFeatures.1',
@@ -33,8 +33,8 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.primary',
       agesKey: 'educationalLevels.primaryAges',
-      icon: 'fas fa-child fa-3x',
-      color: '#4dabf7',
+      icon: 'fas fa-book-open',
+      color: '#355c77',
       featuresKeys: [
         'educationalLevels.primaryFeatures.0',
         'educationalLevels.primaryFeatures.1',
@@ -44,8 +44,8 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.secondary',
       agesKey: 'educationalLevels.secondaryAges',
-      icon: 'fas fa-user-graduate fa-3x',
-      color: '#20c997',
+      icon: 'fas fa-lightbulb',
+      color: '#3e6a60',
       featuresKeys: [
         'educationalLevels.secondaryFeatures.0',
         'educationalLevels.secondaryFeatures.1',
@@ -55,8 +55,8 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.highschool',
       agesKey: 'educationalLevels.highschoolAges',
-      icon: 'fas fa-graduation-cap fa-3x',
-      color: '#8b2635',
+      icon: 'fas fa-graduation-cap',
+      color: '#782f3e',
       featuresKeys: [
         'educationalLevels.highschoolFeatures.0',
         'educationalLevels.highschoolFeatures.1',
