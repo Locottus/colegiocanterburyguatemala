@@ -15,12 +15,17 @@
         </a>
       </div>
       <ul class="hero-principles">
-        <li>{{ translationService.t('features.bilingual') }}</li>
+        <li>{{ translationService.t('features.educationQuality') }}</li>
         <li>{{ translationService.t('features.values') }}</li>
       </ul>
     </div>
     <figure class="hero-figure">
-      <img class="hero-photo" src="carrousel/7.jpg" width="1600" height="900" alt="" fetchpriority="high">
+      <img class="hero-photo"
+           src="carrousel/fachada.webp"
+           width="960"
+           height="720"
+           [alt]="translationService.t('hero.photoAlt')"
+           fetchpriority="high">
       <figcaption class="hero-caption">
         <img src="logo.png" width="398" height="426" alt="">
         <div>

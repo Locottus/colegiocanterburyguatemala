@@ -23,18 +23,6 @@
           y la formación integral.
         </p>
 
-        <div class="social-links">
-          @for (social of socialLinks(); track social.name) {
-            <a [href]="social.url" 
-               [attr.aria-label]="'Visitar ' + social.name" 
-               class="social-link me-3"
-               target="_blank"
-               rel="noopener noreferrer">
-              <i [class]="social.icon" aria-hidden="true"></i>
-            </a>
-          }
-        </div>
-      
       </div>
     -->
       <!-- Enlaces Rápidos -->
@@ -114,11 +102,19 @@
           {{ translationService.t('footer.allRightsReserved') }}
         </p>
       </div>
-      <div class="col-md-6 text-center text-md-end">
+      <div class="col-md-6 text-center text-md-end pe-md-5">
         <p class="mb-0 small">
           <i class="fas fa-heart" aria-hidden="true"></i>
           {{ translationService.t('footer.followUs') }}
         </p>
+        <div class="social-links flex-wrap justify-content-center justify-content-md-end small">
+          @for (social of socialLinks(); track social.name) {
+            <a [href]="social.url" class="footer-link gap-1" target="_blank" rel="noopener noreferrer">
+              <i [class]="social.icon" aria-hidden="true"></i>
+              {{ social.name }}
+            </a>
+          }
+        </div>
       </div>
     </div>
   </div>

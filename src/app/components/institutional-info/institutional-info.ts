@@ -36,7 +36,7 @@ export class InstitutionalInfo {
   });
 
   protected readonly features = signal<string[]>([
-    'features.bilingual',
+    'features.educationQuality',
     'features.facilities',
     'features.teachers',
     'features.technology',

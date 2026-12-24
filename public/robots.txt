@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://colegiocanterburyguatemala.com/sitemap.xml

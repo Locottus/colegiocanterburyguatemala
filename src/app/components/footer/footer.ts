@@ -26,24 +26,14 @@ export class Footer {
   
   socialLinks = signal<SocialLink[]>([
     {
+      name: 'TikTok',
+      icon: 'fab fa-tiktok',
+      url: 'https://www.tiktok.com/@colegio.episcopal6'
+    },
+    {
       name: 'Facebook',
       icon: 'fab fa-facebook-f',
-      url: 'https://facebook.com'
-    },
-    {
-      name: 'Instagram',
-      icon: 'fab fa-instagram',
-      url: 'https://instagram.com'
-    },
-    {
-      name: 'Twitter',
-      icon: 'fab fa-twitter',
-      url: 'https://twitter.com'
-    },
-    {
-      name: 'YouTube',
-      icon: 'fab fa-youtube',
-      url: 'https://youtube.com'
+      url: 'https://www.facebook.com/profile.php?id=61578485698807'
     }
   ]);
   

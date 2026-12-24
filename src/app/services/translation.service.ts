@@ -59,6 +59,7 @@ export class TranslationService {
       },
       hero: {
         title: 'Bienvenidos a Colegio Episcopal Canterbury Villanovano',
+        photoAlt: 'Fachada del colegio',
         subtitle: 'Institución educativa comprometida con la excelencia académica y la formación integral de nuestros estudiantes en Villa Nueva, Guatemala',
         knowMore: 'Conocer Más',
         ourLevels: 'Nuestros Niveles'
@@ -133,7 +134,7 @@ export class TranslationService {
         backToTop: 'Volver arriba'
       },
       features: {
-        bilingual: 'Educación bilingüe de calidad',
+        educationQuality: 'Educación de calidad',
         facilities: 'Instalaciones modernas y seguras',
         teachers: 'Personal docente calificado',
         technology: 'Tecnología educativa avanzada',
@@ -154,6 +155,7 @@ export class TranslationService {
       },
       hero: {
         title: 'Welcome to Canterbury Villanovano Episcopal School',
+        photoAlt: 'Front of the school',
         subtitle: 'Educational institution committed to academic excellence and comprehensive training of our students in Villa Nueva, Guatemala',
         knowMore: 'Learn More',
         ourLevels: 'Our Levels'
@@ -228,7 +230,7 @@ export class TranslationService {
         backToTop: 'Back to top'
       },
       features: {
-        bilingual: 'Quality bilingual education',
+        educationQuality: 'Quality education',
         facilities: 'Modern and safe facilities',
         teachers: 'Qualified teaching staff',
         technology: 'Advanced educational technology',
@@ -249,6 +251,7 @@ export class TranslationService {
       },
       hero: {
         title: 'Bienvenue au Collège Episcopal Canterbury Villanovano',
+        photoAlt: 'Façade du collège',
         subtitle: 'Institution éducative engagée dans l\'excellence académique et la formation intégrale de nos élèves à Villa Nueva, Guatemala',
         knowMore: 'En savoir plus',
         ourLevels: 'Nos Niveaux'
@@ -323,7 +326,7 @@ export class TranslationService {
         backToTop: 'Retour en haut'
       },
       features: {
-        bilingual: 'Éducation bilingue de qualité',
+        educationQuality: 'Éducation de qualité',
         facilities: 'Installations modernes et sécurisées',
         teachers: 'Personnel enseignant qualifié',
         technology: 'Technologie éducative avancée',
@@ -344,6 +347,7 @@ export class TranslationService {
       },
       hero: {
         title: 'Bem-vindo ao Colégio Episcopal Canterbury Villanovano',
+        photoAlt: 'Fachada do colégio',
         subtitle: 'Instituição educacional comprometida com a excelência acadêmica e a formação integral dos nossos alunos em Villa Nueva, Guatemala',
         knowMore: 'Saiba Mais',
         ourLevels: 'Nossos Níveis'
@@ -418,7 +422,7 @@ export class TranslationService {
         backToTop: 'Voltar ao topo'
       },
       features: {
-        bilingual: 'Educação bilíngue de qualidade',
+        educationQuality: 'Educação de qualidade',
         facilities: 'Instalações modernas e seguras',
         teachers: 'Corpo docente qualificado',
         technology: 'Tecnologia educacional avançada',
@@ -439,6 +443,7 @@ export class TranslationService {
       },
       hero: {
         title: 'Willkommen an der Canterbury Villanovano Episcopal Schule',
+        photoAlt: 'Fassade der Schule',
         subtitle: 'Bildungseinrichtung, die sich der akademischen Exzellenz und der umfassenden Ausbildung unserer Schüler in Villa Nueva, Guatemala, verpflichtet hat',
         knowMore: 'Mehr erfahren',
         ourLevels: 'Unsere Stufen'
@@ -513,7 +518,7 @@ export class TranslationService {
         backToTop: 'Nach oben'
       },
       features: {
-        bilingual: 'Qualitativ hochwertige bilinguale Bildung',
+        educationQuality: 'Hochwertige Bildung',
         facilities: 'Moderne und sichere Einrichtungen',
         teachers: 'Qualifiziertes Lehrpersonal',
         technology: 'Fortschrittliche Bildungstechnologie',

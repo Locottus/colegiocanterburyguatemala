@@ -70,6 +70,41 @@ describe('App', () => {
     expect(levelCodes()[3]).toBe('MINEDUC code: 01-15-0603-46 Program code: 253');
   });
 
+  it('omits language modality claims from the portal', async () => {
+    const fixture = TestBed.createComponent(App);
+    const translationService = TestBed.inject(TranslationService);
+    const compiled = fixture.nativeElement as HTMLElement;
+    const locales = [
+      ['es', 'monolingüe'],
+      ['en', 'monolingual'],
+      ['fr', 'monolingues'],
+      ['pt', 'monolíngue'],
+      ['de', 'einsprachig'],
+    ] as const;
+
+    for (const [language, modality] of locales) {
+      translationService.setLanguage(language);
+      await fixture.whenStable();
+
+      expect(compiled.querySelector('#niveles .section-intro')?.textContent).not.toContain(modality);
+      for (const selector of ['.hero-principles', '.feature-list']) {
+        expect(compiled.querySelector(selector)?.textContent).not.toMatch(/bil[ií]ng|zweisprach/i);
+      }
+    }
+  });
+
+  it('shows the school social links in the footer and opens them in new tabs', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('footer .social-links a'));
+
+    expect(links.map((link) => [link.textContent?.trim(), link.href, link.target])).toEqual([
+      ['TikTok', 'https://www.tiktok.com/@colegio.episcopal6', '_blank'],
+      ['Facebook', 'https://www.facebook.com/profile.php?id=61578485698807', '_blank'],
+    ]);
+  });
+
   it('offers the gallery from the collapsible navigation', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

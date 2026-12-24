@@ -22,7 +22,7 @@ Sitio web institucional del Colegio Episcopal Canterbury Villanovano, ubicado en
 - **Ubicación:** `src/app/components/header/`
 
 #### 2. Portada de Bienvenida
-- Fotografía del colegio, escudo institucional y accesos a la información académica
+- Fotografía de la fachada (también en la galería), escudo institucional y accesos a la información académica
 - **Ubicación:** `src/app/components/hero/`
 
 #### 3. Información Institucional
@@ -33,6 +33,7 @@ Sitio web institucional del Colegio Episcopal Canterbury Villanovano, ubicado en
 
 #### 4. Niveles Educativos
 - 4 Cards para cada nivel (Párvulos, Primaria, Básico, Diversificado)
+- Códigos de establecimiento del MINEDUC
 - Colores distintivos por nivel
 - Listado de características de cada nivel
 - Call-to-action para inscripciones
@@ -49,7 +50,7 @@ Sitio web institucional del Colegio Episcopal Canterbury Villanovano, ubicado en
 #### 6. Footer
 - Información de contacto completa
 - Enlaces rápidos
-- Redes sociales con iconos
+- Enlaces a TikTok y Facebook con iconos
 - Horarios de atención
 - Botón "Scroll to Top"
 - **Ubicación:** `src/app/components/footer/`
@@ -131,7 +132,7 @@ src/
 4. **Lazy Loading Ready** - Estructura preparada para lazy loading
 5. **Accesibilidad** - ARIA labels, navegación por teclado, contrastes WCAG AA
 6. **Performance** - Optimización de imágenes y estilos CSS
-7. **SEO Friendly** - Meta tags descriptivos en index.html
+7. **SEO** - Metadatos de la portada, URL canónica y mapa del sitio
 
 ## 🔧 Configuración para Producción
 
@@ -153,6 +154,12 @@ El proyecto puede ser desplegado en:
 - **Vercel** - Integración continua
 - **Firebase Hosting** - Hosting de Google
 - **GitHub Pages** - Hosting gratuito
+
+### Indexación en Google
+
+1. Publica el contenido de `dist/colegiocanterburryguatemala/browser/` en la raíz del sitio. El build copia [robots.txt](public/robots.txt) y [sitemap.xml](public/sitemap.xml) automáticamente.
+2. Verifica que la [portada](https://colegiocanterburyguatemala.com/), `/robots.txt` y `/sitemap.xml` respondan con HTTP 200. Si la portada devuelve 404 en CloudFront, revisa que `index.html` esté en el prefijo del origen configurado y sea el [objeto raíz](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html).
+3. En [Google Search Console](https://search.google.com/search-console), verifica la propiedad, envía `https://colegiocanterburyguatemala.com/sitemap.xml` y solicita la indexación de la portada desde **Inspección de URL**.
 
 ## 🎯 Próximos Pasos Recomendados
 
