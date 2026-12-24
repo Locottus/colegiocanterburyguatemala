@@ -51,6 +51,7 @@ Sitio web institucional del Colegio Episcopal Canterbury Villanovano, ubicado en
 - Información de contacto completa
 - Enlaces rápidos
 - Enlaces a TikTok y Facebook con iconos
+- Crédito de desarrollo con enlace a [HH Consulting Services](https://hh-consultingservices.com/)
 - Horarios de atención
 - Botón "Scroll to Top"
 - **Ubicación:** `src/app/components/footer/`

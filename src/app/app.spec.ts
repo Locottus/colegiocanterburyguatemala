@@ -105,6 +105,20 @@ describe('App', () => {
     ]);
   });
 
+  it('shows a localized development credit linking to HH Consulting Services', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const link = compiled.querySelector('footer a[href="https://hh-consultingservices.com/"]');
+
+    expect(link?.textContent?.trim()).toBe('HH Consulting Services');
+    expect(link?.parentElement?.textContent).toContain('Sitio desarrollado por');
+
+    TestBed.inject(TranslationService).setLanguage('en');
+    await fixture.whenStable();
+    expect(link?.parentElement?.textContent).toContain('Website developed by');
+  });
+
   it('offers the gallery from the collapsible navigation', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
