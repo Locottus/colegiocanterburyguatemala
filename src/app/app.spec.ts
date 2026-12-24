@@ -45,6 +45,31 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
+  it('shows the public MINEDUC and program codes on the corresponding level cards', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(compiled.querySelectorAll('#niveles .level-card'));
+    const levelCodes = () =>
+      cards.map((card) =>
+        card.querySelector('.level-codes')?.textContent?.trim().replace(/\s+/g, ' '),
+      );
+
+    expect(levelCodes()).toEqual([
+      'Código MINEDUC: 01-15-0396-42',
+      'Código MINEDUC: 01-15-0397-43',
+      'Código MINEDUC: 01-15-0398-45',
+      'Código MINEDUC: 01-15-0603-46 Código de carrera: 253',
+    ]);
+    expect(compiled.querySelector('footer a[href="#niveles"]')?.textContent).toContain(
+      'Autorizado por el MINEDUC',
+    );
+
+    TestBed.inject(TranslationService).setLanguage('en');
+    await fixture.whenStable();
+    expect(levelCodes()[3]).toBe('MINEDUC code: 01-15-0603-46 Program code: 253');
+  });
+
   it('offers the gallery from the collapsible navigation', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

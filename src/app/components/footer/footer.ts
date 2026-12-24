@@ -20,6 +20,7 @@ interface QuickLink {
 })
 export class Footer {
   currentYear = signal(new Date().getFullYear());
+  institutionalEmail = signal('info@colegiocanterburyguatemala.com');
   
   constructor(public translationService: TranslationService) {}
   

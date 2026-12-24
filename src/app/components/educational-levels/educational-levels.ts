@@ -4,6 +4,8 @@ import { TranslationService } from '../../services/translation.service';
 interface EducationalLevelItem {
   titleKey: string;
   agesKey: string;
+  mineducCode: string;
+  programCode?: string;
   icon: string;
   color: string;
   featuresKeys: string[];
@@ -22,6 +24,7 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.preschool',
       agesKey: 'educationalLevels.preschoolAges',
+      mineducCode: '01-15-0396-42',
       icon: 'fas fa-seedling',
       color: '#927143',
       featuresKeys: [
@@ -33,6 +36,7 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.primary',
       agesKey: 'educationalLevels.primaryAges',
+      mineducCode: '01-15-0397-43',
       icon: 'fas fa-book-open',
       color: '#355c77',
       featuresKeys: [
@@ -44,6 +48,7 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.secondary',
       agesKey: 'educationalLevels.secondaryAges',
+      mineducCode: '01-15-0398-45',
       icon: 'fas fa-lightbulb',
       color: '#3e6a60',
       featuresKeys: [
@@ -55,6 +60,8 @@ export class EducationalLevels {
     {
       titleKey: 'educationalLevels.highschool',
       agesKey: 'educationalLevels.highschoolAges',
+      mineducCode: '01-15-0603-46',
+      programCode: '253',
       icon: 'fas fa-graduation-cap',
       color: '#782f3e',
       featuresKeys: [

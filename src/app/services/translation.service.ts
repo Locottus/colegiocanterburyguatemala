@@ -77,6 +77,8 @@ export class TranslationService {
       educationalLevels: {
         title: 'Nuestros Niveles Educativos',
         subtitle: 'Ofrecemos educación integral desde párvulos hasta diversificado',
+        mineducCode: 'Código MINEDUC',
+        programCode: 'Código de carrera',
         preschool: 'Párvulos',
         preschoolAges: '4-6 años',
         preschoolDesc: 'Nivel inicial con enfoque en desarrollo integral',
@@ -127,6 +129,7 @@ export class TranslationService {
         parentsAttention: 'Atención Padres',
         coordination: 'Coordinación',
         administration: 'Administración',
+        mineducAuthorization: 'Autorizado por el MINEDUC',
         backToTop: 'Volver arriba'
       },
       features: {
@@ -169,6 +172,8 @@ export class TranslationService {
       educationalLevels: {
         title: 'Our Educational Levels',
         subtitle: 'We offer comprehensive education from preschool to high school',
+        mineducCode: 'MINEDUC code',
+        programCode: 'Program code',
         preschool: 'Preschool',
         preschoolAges: '4-6 years',
         preschoolDesc: 'Initial level focused on comprehensive development',
@@ -219,6 +224,7 @@ export class TranslationService {
         parentsAttention: 'Parent Attention',
         coordination: 'Coordination',
         administration: 'Administration',
+        mineducAuthorization: 'Authorized by MINEDUC (Guatemala Ministry of Education)',
         backToTop: 'Back to top'
       },
       features: {
@@ -261,6 +267,8 @@ export class TranslationService {
       educationalLevels: {
         title: 'Nos Niveaux Éducatifs',
         subtitle: 'Nous offrons une éducation intégrale de la maternelle au lycée',
+        mineducCode: 'Code MINEDUC',
+        programCode: 'Code de la filière',
         preschool: 'Maternelle',
         preschoolAges: '4-6 ans',
         preschoolDesc: 'Niveau initial axé sur le développement intégral',
@@ -311,6 +319,7 @@ export class TranslationService {
         parentsAttention: 'Attention aux Parents',
         coordination: 'Coordination',
         administration: 'Administration',
+        mineducAuthorization: 'Autorisé par le MINEDUC (Ministère de l’Éducation du Guatemala)',
         backToTop: 'Retour en haut'
       },
       features: {
@@ -353,6 +362,8 @@ export class TranslationService {
       educationalLevels: {
         title: 'Nossos Níveis Educacionais',
         subtitle: 'Oferecemos educação integral do maternal ao ensino médio',
+        mineducCode: 'Código MINEDUC',
+        programCode: 'Código do curso',
         preschool: 'Maternal',
         preschoolAges: '4-6 anos',
         preschoolDesc: 'Nível inicial focado no desenvolvimento integral',
@@ -403,6 +414,7 @@ export class TranslationService {
         parentsAttention: 'Atendimento aos Pais',
         coordination: 'Coordenação',
         administration: 'Administração',
+        mineducAuthorization: 'Autorizado pelo MINEDUC (Ministério da Educação da Guatemala)',
         backToTop: 'Voltar ao topo'
       },
       features: {
@@ -445,6 +457,8 @@ export class TranslationService {
       educationalLevels: {
         title: 'Unsere Bildungsstufen',
         subtitle: 'Wir bieten umfassende Bildung vom Kindergarten bis zur Oberstufe',
+        mineducCode: 'MINEDUC-Code',
+        programCode: 'Bildungsgangcode',
         preschool: 'Kindergarten',
         preschoolAges: '4-6 Jahre',
         preschoolDesc: 'Anfangsstufe mit Schwerpunkt auf ganzheitlicher Entwicklung',
@@ -495,6 +509,7 @@ export class TranslationService {
         parentsAttention: 'Elternbetreuung',
         coordination: 'Koordination',
         administration: 'Verwaltung',
+        mineducAuthorization: 'Zugelassen vom MINEDUC (Bildungsministerium Guatemalas)',
         backToTop: 'Nach oben'
       },
       features: {

@@ -74,13 +74,14 @@
             <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>
             <a href="https://wa.me/50257187879" target="_blank" rel="noopener noreferrer" class="footer-link">{{ translationService.t('footer.administration') }}: 57187879</a>
           </li>
-          <!--
           <li class="mb-3">
             <i class="fas fa-envelope me-2" aria-hidden="true"></i>
-            <a href="mailto:colegiocanterburyguatemala@protonmail.com" class="footer-link">
-              colegiocanterburyguatemala@protonmail.com
-            </a>
-          </li> -->
+            <a [href]="'mailto:' + institutionalEmail()" class="footer-link">{{ institutionalEmail() }}</a>
+          </li>
+          <li class="mb-3">
+            <i class="fas fa-certificate me-2" aria-hidden="true"></i>
+            <a href="#niveles" class="footer-link">{{ translationService.t('footer.mineducAuthorization') }}</a>
+          </li>
         </ul>
       </div>
       

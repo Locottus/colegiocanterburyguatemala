@@ -16,6 +16,15 @@
             </div>
             <h3>{{ translationService.t(level.titleKey) }}</h3>
             <p class="level-ages">{{ translationService.t(level.agesKey) }}</p>
+            <p class="level-codes">
+              {{ translationService.t('educationalLevels.mineducCode') }}:
+              <strong class="text-nowrap">{{ level.mineducCode }}</strong>
+              @if (level.programCode) {
+                <br />
+                {{ translationService.t('educationalLevels.programCode') }}:
+                <strong>{{ level.programCode }}</strong>
+              }
+            </p>
             <ul class="level-features">
               @for (featureKey of level.featuresKeys; track featureKey) {
                 <li>{{ translationService.t(featureKey) }}</li>
